@@ -1,0 +1,70 @@
+/* Loaded by the four primary sections and by project pages. Navigation itself stays with the browser. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @view-transition { navigation: auto; }
+
+  :root:active-view-transition-type(section-change) .site-header {
+    view-transition-name: section-header;
+  }
+  :root:active-view-transition-type(section-change) .site-nav [aria-current="page"]::before {
+    view-transition-name: section-tab;
+  }
+  :root:active-view-transition-type(section-forward) {
+    --section-enter-x: clamp(16px, 2vw, 30px);
+    --section-leave-x: -12px;
+  }
+  :root:active-view-transition-type(section-backward) {
+    --section-enter-x: clamp(-30px, -2vw, -16px);
+    --section-leave-x: 12px;
+  }
+
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(root),
+  ::view-transition-group(section-header) { animation-name: none; }
+  ::view-transition-group(section-tab) {
+    z-index: 1;
+    animation-duration: 250ms;
+    animation-timing-function: cubic-bezier(.25, .8, .25, 1);
+  }
+  ::view-transition-old(section-tab) { display: none; }
+  ::view-transition-new(section-tab) {
+    height: 100%;
+    animation: none;
+  }
+  ::view-transition-group(section-header) {
+    z-index: 2;
+    animation-duration: 250ms;
+  }
+  ::view-transition-old(root) {
+    animation: section-depart 180ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: section-arrive 250ms cubic-bezier(.2, .72, .3, 1) both;
+  }
+  /* Projects: the header holds still, the page fades and settles upward. */
+  :root:active-view-transition-type(project-change) .site-header {
+    view-transition-name: section-header;
+  }
+  :root:active-view-transition-type(project-change)::view-transition-old(root) {
+    animation: project-depart 160ms ease-in both;
+  }
+  :root:active-view-transition-type(project-open)::view-transition-new(root),
+  :root:active-view-transition-type(project-next)::view-transition-new(root) {
+    animation: project-arrive 380ms cubic-bezier(.2, .72, .3, 1) both;
+  }
+  :root:active-view-transition-type(project-close)::view-transition-new(root) {
+    animation: project-return 260ms ease-out both;
+  }
+  @keyframes project-depart { to { opacity: 0; } }
+  @keyframes project-arrive { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes project-return { from { opacity: 0; } }
+  @keyframes section-depart {
+    to { opacity: 0; transform: translateX(var(--section-leave-x)); }
+  }
+  @keyframes section-arrive {
+    from { opacity: 0; transform: translateX(var(--section-enter-x)); }
+  }
+}
+
+/* Once the document has slid into place, don't replay its old entrance effects. */
+.section-navigation .index .obj,
+.section-navigation .page > * { animation: none; }
